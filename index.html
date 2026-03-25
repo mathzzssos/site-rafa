@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Rafa ❤️</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background-image: url(Design\ sem\ nome\ \(11\).png) ;
+      padding: 50px;
+    }
+
+    
+
+    #game {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 400px;
+      margin: auto;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      background: rgb(74, 100, 248);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: rgb(105, 188, 255);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="game">
+    <h2>Oi, meu amor ❤️</h2>
+    <p>Eu fiz uma coisinha pra você...</p>
+    <button onclick="next()">Começar</button>
+  </div>
+
+  <script>
+    let fase = 0;
+
+    function next() {
+      fase++;
+      const game = document.getElementById("game");
+
+      // FASE 1
+      if (fase === 1) {
+        game.innerHTML = `
+          <h2>Fase 1</h2>
+          <p>Você sabe o quanto eu gosto de você?</p>
+          <button onclick="respostaErrada()">Muito</button>
+          <button onclick="respostaErrada()">Muito mesmo</button>
+          <button onclick="respostaCerta()">Muito muito muito mesmo ❤️</button>
+        `;
+      }
+
+      // FASE 2
+      else if (fase === 2) {
+        game.innerHTML = `
+          <h2>Pergunta</h2>
+          <p>O que eu mais gosto em você?</p>
+          <button onclick="respostaErrada()">Seu cabelo</button>
+          <button onclick="respostaErrada()">Seu jeitinho</button>
+          <button onclick="respostaErrada()">Seu sorriso</button>
+          <button onclick="respostaErrada()">Sua voz</button>
+          <button onclick="respostaErrada()">Sua risada</button>
+          <button onclick="respostaErrada()">Seu abraço</button>
+          <button onclick="respostaErrada()">Seu beijo</button>
+          <button onclick="respostaErrada()">Sua companhia</button>
+          <button onclick="respostaErrada()">Seu carinho</button>
+          <br>
+          <button onclick="respostaCerta()">Todos esses 💖</button>
+        `;
+      }
+
+      // FASE 3
+      else if (fase === 3) {
+        game.innerHTML = `
+          <h2>Quase lá...</h2>
+          <p>Você é a garota mais linda que existe?</p>
+          <button onclick="respostaCerta()">Sim</button>
+          <button onclick="respostaCerta()">Sim</button>
+          <button onclick="respostaCerta()">Sim</button>
+        `;
+      }
+
+      // FASE 4
+      else if (fase === 4) {
+        game.innerHTML = `
+          <h2>Memória 💭</h2>
+          <p>Qual momento foi o melhor?</p>
+          <button onclick="respostaErrada()">Quando a gente se viu pela primeira vez </button>
+          <button onclick="respostaErrada()">Quando a gente se beijou pela primeira vez</button>
+          <button onclick="respostaCerta()">Todos com você ❤️</button>
+        `;
+      }
+
+      // FASE 5 (botão que foge)
+      else if (fase === 5) {
+        game.innerHTML = `
+          <h2>Desafio </h2>
+          <p>Clique em "Não" se você não gosta de mim</p>
+          <button onclick="respostaCerta()">Gosto sim </button>
+          <button id="nao">Não</button>
+        `;
+
+        const botaoNao = document.getElementById("nao");
+
+        botaoNao.addEventListener("mouseover", () => {
+          botaoNao.style.position = "absolute";
+          botaoNao.style.left = Math.random() * 300 + "px";
+          botaoNao.style.top = Math.random() * 300 + "px";
+        });
+      }
+
+      // FASE 6
+      else if (fase === 6) {
+        game.innerHTML = `
+          <h2>Segredo </h2>
+          <p>Clique para descobrir</p>
+          <button onclick="mostrarMensagem()">Descobrir ❤️</button>
+        `;
+      }
+
+
+      // FASE 8
+      else if (fase === 7) {
+        game.innerHTML = `
+          <h2>Verdade ❤️</h2>
+          <p>Você sabe o que você é pra mim?</p>
+          <button onclick="respostaErrada()">Importante</button>
+          <button onclick="respostaErrada()">Especial</button>
+          <button onclick="respostaErrada()">A única garota que importa</button>
+          <button onclick="respostaCerta()">Todas alternativas</button>
+        `;
+      }
+
+      // FASE 9
+      else if (fase === 8) {
+        game.innerHTML = `
+          <h2>Última pergunta...</h2>
+          <p>Quem é a garota mais incrível do mundo?</p>
+          <button onclick="respostaCerta()">Rafa</button>
+          <button onclick="respostaCerta()">Rafa</button>
+          <button onclick="respostaCerta()">Rafa</button>
+        `;
+      }
+
+      // FASE 10 FINAL
+      else if (fase === 9) {
+        game.innerHTML = `
+          <h2>Final ❤️</h2>
+          <p>Depois de tudo isso...</p>
+          <p><strong>Eu gosto muito de você 💖</strong></p>
+          <p>Obrigado por fazer meus dias melhores.</p>
+        `;
+      }
+    }
+
+    function respostaErrada() {
+      alert("Errou 😅 tenta de novo!");
+    }
+
+    function respostaCerta() {
+      alert("Acertou ❤️");
+      next();
+    }
+
+    function mostrarMensagem() {
+      const game = document.getElementById("game");
+
+      game.innerHTML = `
+        <h2>💖</h2>
+        <p>Desde que você apareceu, tudo ficou melhor.</p>
+        <button onclick="next()">Continuar</button>
+      `;
+    }
+  </script>
+
+</body>
+</html>
